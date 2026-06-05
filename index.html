@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0d0d0d;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            position: relative;
+            text-align: center;
+        }
+        .glass {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 150px 150px 20px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), inset 0 10px 20px rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 40px;
+        }
+        .flower {
+            position: relative;
+            animation: grow 4s ease-out forwards;
+        }
+        .stem {
+            width: 8px;
+            height: 200px;
+            background: linear-gradient(to top, #1b4d3e, #2e8b57);
+            border-radius: 4px;
+            position: relative;
+        }
+        .petal {
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ff4d6d, #c71585);
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg) translateX(-15px);
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+            animation: bloom 3s ease-in-out 2s forwards;
+            opacity: 0;
+        }
+        .petal::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #ff758f, #ff4d6d);
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(90deg) translate(-10px, -10px);
+        }
+        .leaf {
+            position: absolute;
+            width: 30px;
+            height: 15px;
+            background: #2e8b57;
+            border-radius: 0 15px 0 15px;
+            top: 90px;
+            left: -25px;
+        }
+        .leaf.right {
+            left: 5px;
+            border-radius: 15px 0 15px 0;
+            transform: rotate(20deg);
+        }
+        .message-box {
+            margin-top: 30px;
+            min-height: 50px;
+            max-width: 350px;
+            padding: 0 20px;
+        }
+        .text {
+            color: #ff4d6d;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            line-height: 1.5;
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.4);
+            border-right: 2px solid #ff4d6d;
+            white-space: normal;
+            display: inline-block;
+            animation: blink 0.75s step-end infinite;
+        }
+        @keyframes grow {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes bloom {
+            0% { opacity: 0; transform: rotate(-45deg) scale(0); }
+            100% { opacity: 1; transform: rotate(-45deg) scale(1); }
+        }
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #ff4d6d; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="glass">
+            <div class="flower">
+                <div class="petal"></div>
+                <div class="stem">
+                    <div class="leaf"></div>
+                    <div class="leaf right"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-box">
+            <span id="typing-text" class="text"></span>
+        </div>
+    </div>
+
+    <script>
+        const message = "I love you so much babe and I wish you love me too with the same feeling...";
+        let index = 0;
+        const textElement = document.getElementById("typing-text");
+
+        function typeWriter() {
+            if (index < message.length) {
+                textElement.innerHTML += message.charAt(index);
+                index++;
+                setTimeout(typeWriter, 100); 
+            } else {
+                textElement.style.borderRight = "none";
+            }
+        }
+
+        setTimeout(typeWriter, 3500);
+    </script>
+</body>
+</html>
